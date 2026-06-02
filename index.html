@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Daily Logbook Template — OneWay AI</title>
+  <meta name="description" content="Stop wasting hours on manual team tracking. Get the free automation template that runs your daily logbook on autopilot." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --ink:       #0A0A0A;
+      --paper:     #F5F2ED;
+      --white:     #FFFFFF;
+      --accent:    #E8FF47;       /* electric lime — OneWay signature */
+      --accent2:   #FF6B35;       /* warm orange for secondary CTAs  */
+      --mid:       #2A2A2A;
+      --muted:     #6B6B6B;
+      --border:    rgba(10,10,10,0.12);
+      --card:      #FFFFFF;
+      --radius:    12px;
+      --radius-lg: 24px;
+      --ff-head:   'Syne', sans-serif;
+      --ff-body:   'DM Sans', sans-serif;
+    }
+
+    /* ── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--ff-body);
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NOISE TEXTURE OVERLAY ──────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      background: rgba(245,242,237,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: var(--ff-head);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .nav-badge {
+      font-family: var(--ff-body);
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--ink);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    .hero {
+      min-height: 90vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      align-items: center;
+      padding: 80px 40px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero-left { padding-right: 60px; }
+
+    .tag-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .tag-line::before {
+      content: '';
+      display: block;
+      width: 24px; height: 1px;
+      background: var(--accent2);
+    }
+
+    h1 {
+      font-family: var(--ff-head);
+      font-size: clamp(38px, 4.5vw, 62px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--accent2);
+      position: relative;
+    }
+    h1 em::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-num {
+      font-family: var(--ff-head);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .stat-num span { color: var(--accent2); }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ── FORM CARD ──────────────────────────────────────────── */
+    .form-card {
+      background: var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 44px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .form-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+    .form-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 150px; height: 150px;
+      background: var(--accent2);
+      border-radius: 50%;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .form-title {
+      font-family: var(--ff-head);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .form-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 32px;
+      font-weight: 300;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      font-family: var(--ff-body);
+      font-size: 15px;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-group input::placeholder { color: rgba(255,255,255,0.25); }
+    .form-group select option { background: #1a1a1a; color: var(--white); }
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--accent);
+      background: rgba(232,255,71,0.05);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      margin-top: 8px;
+      background: var(--accent);
+      color: var(--ink);
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--ff-head);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+      position: relative;
+    }
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(232,255,71,0.35);
+    }
+    .form-submit:active { transform: translateY(0); }
+    .form-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .form-privacy {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      margin-top: 14px;
+      font-weight: 300;
+    }
+
+    /* ── SUCCESS STATE ──────────────────────────────────────── */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .success-icon {
+      width: 64px; height: 64px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 28px;
+    }
+    .success-title {
+      font-family: var(--ff-head);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .success-msg {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ── WHAT'S INSIDE ──────────────────────────────────────── */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--ff-head);
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+
+    .contents-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .content-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .content-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+    }
+    .content-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .content-name {
+      font-family: var(--ff-head);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .content-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .content-tag {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--paper);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* ── HOW IT WORKS ───────────────────────────────────────── */
+    .how-section {
+      background: var(--ink);
+      padding: 80px 0;
+    }
+    .how-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .how-section .section-label { color: var(--accent); }
+    .how-section .section-title { color: var(--white); }
+    .how-section .section-sub   { color: rgba(255,255,255,0.45); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 28px; left: 28px; right: 28px;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+    .step {
+      padding: 0 20px 0 0;
+      position: relative;
+    }
+    .step-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-head);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-title {
+      font-family: var(--ff-head);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .step-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* ── SOCIAL PROOF ───────────────────────────────────────── */
+    .proof-bar {
+      background: var(--accent);
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .proof-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--ff-head);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .proof-item::before {
+      content: '✓';
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px;
+      background: var(--ink);
+      color: var(--accent);
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ── ABOUT SECTION ──────────────────────────────────────── */
+    .about-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-visual {
+      background: var(--ink);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-visual::before {
+      content: '';
+      position: absolute;
+      top: -50px; right: -50px;
+      width: 180px; height: 180px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.1;
+    }
+    .about-quote {
+      font-family: var(--ff-head);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+    }
+    .about-quote span { color: var(--accent); }
+    .about-byline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .about-avatar {
+      width: 44px; height: 44px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-head);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .about-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--white);
+    }
+    .about-role {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      font-weight: 300;
+    }
+
+    .about-right .section-label { margin-bottom: 12px; }
+    .about-list {
+      list-style: none;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .about-list li {
+      display: flex;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+    .about-list li::before {
+      content: '→';
+      color: var(--accent2);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── BOTTOM CTA ─────────────────────────────────────────── */
+    .bottom-cta {
+      background: var(--ink);
+      text-align: center;
+      padding: 100px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bottom-cta::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(232,255,71,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .bottom-cta-title {
+      font-family: var(--ff-head);
+      font-size: clamp(32px, 4vw, 56px);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .bottom-cta-title span { color: var(--accent); }
+    .bottom-cta-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.4);
+      font-weight: 300;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: var(--ink);
+      font-family: var(--ff-head);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 18px 36px;
+      border-radius: var(--radius);
+      transition: transform 0.15s, box-shadow 0.15s;
+      position: relative;
+      z-index: 1;
+      letter-spacing: -0.01em;
+    }
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(232,255,71,0.3);
+    }
+    .cta-btn svg { width: 18px; height: 18px; }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-logo {
+      font-family: var(--ff-head);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-copy {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 300;
+    }
+    .footer-link {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    .footer-link:hover { color: var(--ink); }
+
+    /* ── ANIMATIONS ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-left > * { animation: fadeUp 0.6s ease both; }
+    .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+    .hero-left > *:nth-child(3) { animation-delay: 0.3s; }
+    .hero-left > *:nth-child(4) { animation-delay: 0.4s; }
+    .form-card { animation: fadeUp 0.7s 0.25s ease both; }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 12px var(--accent); }
+      50%       { box-shadow: 0 0 24px var(--accent), 0 0 48px rgba(232,255,71,0.3); }
+    }
+    .logo-dot { animation: pulse 3s ease-in-out infinite; }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .hero { grid-template-columns: 1fr; padding: 60px 24px 40px; min-height: auto; }
+      .hero-left { padding-right: 0; margin-bottom: 40px; }
+      .contents-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .steps::before { display: none; }
+      .about-section { grid-template-columns: 1fr; gap: 40px; }
+      .section { padding: 60px 24px; }
+      .how-inner { padding: 0 24px; }
+      .proof-bar { gap: 24px; padding: 20px 24px; }
+      footer { padding: 24px; }
+    }
+    @media (max-width: 600px) {
+      .contents-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 24px; }
+      .bottom-cta { padding: 70px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      <span class="logo-dot"></span>
+      OneWay AI
+    </div>
+    <span class="nav-badge">Free Template</span>
+  </nav>
+
+  <!-- HERO -->
+  <section style="background: var(--paper);">
+    <div class="hero">
+
+      <!-- LEFT COPY -->
+      <div class="hero-left">
+        <p class="tag-line">Team Operations Template</p>
+        <h1>
+          Your team spends <em>15 hours</em> a week on tracking.<br>
+          It should take 15 minutes.
+        </h1>
+        <p class="hero-desc">
+          Automated daily logbook for small teams. Reminders go out at 2:30 PM.
+          Submissions save themselves. Confirmations send automatically.
+          You just open the sheet and see what's happening.
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">15<span>hrs</span></span>
+            <span class="stat-label">saved per week</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">3</span>
+            <span class="stat-label">workflows included</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">&lt;30<span>min</span></span>
+            <span class="stat-label">to set up</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT FORM CARD -->
+      <div class="form-card" id="download-form">
+
+        <!-- FORM STATE -->
+        <div id="form-state">
+          <p class="form-title">Get the free template →</p>
+          <p class="form-sub">Takes 30 seconds. Download link sent to your inbox.</p>
+
+          <form id="lead-form" novalidate>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="field-name" placeholder="Your full name" required autocomplete="name" />
+            </div>
+
+            <div class="form-group">
+              <label>Work Email</label>
+              <input type="email" id="field-email" placeholder="you@yourcompany.com" required autocomplete="email" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Your Role</label>
+                <select id="field-role" required>
+                  <option value="" disabled selected>Select role</option>
+                  <option value="Founder / Co-founder">Founder / Co-founder</option>
+                  <option value="CEO / Managing Director">CEO / MD</option>
+                  <option value="Operations Manager">Operations Manager</option>
+                  <option value="HR / People Manager">HR / People Manager</option>
+                  <option value="Team Lead / Department Head">Team Lead</option>
+                  <option value="Freelancer / Consultant">Freelancer / Consultant</option>
+                  <option value="Student / Researcher">Student / Researcher</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Team Size</label>
+                <select id="field-size" required>
+                  <option value="" disabled selected>Select size</option>
+                  <option value="Just me">Just me</option>
+                  <option value="2–10">2–10</option>
+                  <option value="11–50">11–50</option>
+                  <option value="51–200">51–200</option>
+                  <option value="200+">200+</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>How did you find this?</label>
+              <select id="field-source">
+                <option value="" disabled selected>Select source</option>
+                <option value="LinkedIn post">LinkedIn post</option>
+                <option value="Someone shared it">Someone shared it</option>
+                <option value="Google search">Google search</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <button type="submit" class="form-submit" id="submit-btn">
+              Send Me the Template
+            </button>
+            <p class="form-privacy">No spam. Just the download link. Unsubscribe anytime.</p>
+          </form>
+        </div>
+
+        <!-- SUCCESS STATE -->
+        <div class="success-state" id="success-state">
+          <div class="success-icon">🎉</div>
+          <p class="success-title">Check your inbox!</p>
+          <p class="success-msg">
+            The download link is on its way.<br>
+            Usually arrives within 60 seconds.<br><br>
+            <span style="color:rgba(255,255,255,0.3); font-size:13px;">Check your spam folder if you don't see it.</span>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF BAR -->
+  <div class="proof-bar">
+    <div class="proof-item">Works with Google Sheets</div>
+    <div class="proof-item">Runs on n8n (free tier)</div>
+    <div class="proof-item">30-minute setup</div>
+    <div class="proof-item">No monthly fees</div>
+    <div class="proof-item">Full setup guide included</div>
+  </div>
+
+  <!-- WHAT'S INSIDE -->
+  <section class="section">
+    <p class="section-label">What's included</p>
+    <h2 class="section-title">Everything pre-built.<br>You just fill in your details.</h2>
+    <p class="section-sub">Five files. Open the setup guide, follow the steps, and your team is running on autopilot before end of day.</p>
+
+    <div class="contents-grid">
+      <div class="content-card">
+        <span class="content-icon">📋</span>
+        <p class="content-name">WF1 — Daily Logbook Form</p>
+        <p class="content-desc">n8n form trigger that captures daily logs and saves every submission automatically to your Google Sheet. Zero manual data entry.</p>
+        <span class="content-tag">n8n workflow</span>
+      </div>
+      <div class="content-card">
+        <span class="content-icon">📧</span>
+        <p class="content-name">WF2 — Confirmation Email</p>
+        <p class="content-desc">Watches the sheet for new rows. The moment someone submits, they get a personalised confirmation email with a summary of what they logged.</p>
+        <span class="content-tag">n8n workflow</span>
+      </div>
+      <div class="content-card">
+        <span class="content-icon">⏰</span>
+        <p class="content-name">WF3 — Daily Reminders</p>
+        <p class="content-desc">Reads your team roster and sends a personalised reminder to every team member at 2:30 PM every weekday. Set it once, forget it exists.</p>
+        <span class="content-tag">n8n workflow</span>
+      </div>
+      <div class="content-card">
+        <span class="content-icon">📊</span>
+        <p class="content-name">Google Sheets Setup Script</p>
+        <p class="content-desc">Run once in Google Apps Script. It creates both sheets (Team Roster + Submission Log) with correct headers, formatting, and colour coding.</p>
+        <span class="content-tag">Apps Script</span>
+      </div>
+      <div class="content-card">
+        <span class="content-icon">📖</span>
+        <p class="content-name">Full Setup Guide</p>
+        <p class="content-desc">Step-by-step walkthrough. Every placeholder explained, every credential ID located, every node tested. Written in plain English, not tech jargon.</p>
+        <span class="content-tag">Documentation</span>
+      </div>
+      <div class="content-card" style="background: var(--ink); border-color: var(--ink);">
+        <span class="content-icon">🎯</span>
+        <p class="content-name" style="color: var(--white);">Built for real teams</p>
+        <p class="content-desc" style="color: rgba(255,255,255,0.45);">Tested on a team managing 800 talents across 5 countries. If it held up there, it'll hold up for yours.</p>
+        <span class="content-tag" style="background: rgba(255,255,255,0.08); color: var(--accent);">Proven in production</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="how-inner">
+      <p class="section-label">How it works</p>
+      <h2 class="section-title" style="color: var(--white);">Four steps.<br>Then it runs itself.</h2>
+      <p class="section-sub">You do the setup once. After that, the system handles the rest every single weekday.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <p class="step-title">Run the sheet script</p>
+          <p class="step-desc">Paste CreateSheets.gs into Google Apps Script, run it once. Both sheets are created and formatted automatically.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <p class="step-title">Import the workflows</p>
+          <p class="step-desc">Import the three JSON files into n8n, paste your sheet IDs, connect your Google credentials. Takes about 15 minutes.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <p class="step-title">Add your team</p>
+          <p class="step-desc">Fill in the Team Roster sheet with names, emails, and roles. That's the only place your team data lives.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <p class="step-title">Activate and walk away</p>
+          <p class="step-desc">Toggle all three workflows on. From that moment, reminders go out, submissions save, confirmations send — without you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section">
+    <div class="about-visual">
+      <p class="about-quote">
+        "I spent 5 days sending 200 emails manually.<br>
+        Now I do it in <span>20 minutes</span>.<br><br>
+        The same thinking built this logbook system."
+      </p>
+      <div class="about-byline">
+        <div class="about-avatar">TK</div>
+        <div>
+          <p class="about-name">Theo Kanjo</p>
+          <p class="about-role">Founder, OneWay AI · Talenteum.com</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-right">
+      <p class="section-label">Who built this</p>
+      <h2 class="section-title">We build systems.<br>Not advice.</h2>
+      <p style="font-size:15px; color:var(--muted); font-weight:300; line-height:1.75; margin-bottom: 8px;">
+        OneWay AI goes inside a business, understands how things currently work,
+        and builds the automation that removes the manual work.
+      </p>
+      <ul class="about-list">
+        <li>Lead generation and outreach automation</li>
+        <li>Internal workflow systems that run without you</li>
+        <li>Reporting and tracking on autopilot</li>
+        <li>Custom-built for your team's actual process</li>
+      </ul>
+      <a href="https://www.linkedin.com/in/theodorekanjo" target="_blank" rel="noopener"
+         style="display:inline-flex;align-items:center;gap:8px;margin-top:32px;font-family:var(--ff-head);font-size:14px;font-weight:700;color:var(--ink);background:var(--accent);padding:12px 22px;border-radius:var(--radius);transition:transform 0.15s;"
+         onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+        Connect on LinkedIn →
+      </a>
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <section class="bottom-cta">
+    <h2 class="bottom-cta-title">Stop tracking manually.<br><span>Get the template. Ship it today.</span></h2>
+    <p class="bottom-cta-sub">Free. No credit card. No catch. Just a download link in your inbox.</p>
+    <a href="#download-form" class="cta-btn" onclick="document.getElementById('field-name').focus()">
+      Get the Free Template
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <span class="logo-dot" style="animation:none;"></span>
+      OneWay AI
+    </div>
+    <span class="footer-copy">© 2026 OneWay AI · Built by Theo Kanjo</span>
+    <a href="https://www.linkedin.com/in/theodorekanjo" target="_blank" rel="noopener" class="footer-link">LinkedIn →</a>
+  </footer>
+
+  <!-- ── FORM SCRIPT ──────────────────────────────────────── -->
+  <!--
+    HOW TO CONNECT THIS FORM TO YOUR GOOGLE APPS SCRIPT:
+
+    1. Deploy your LeadCapture.gs as a Web App:
+       - In Apps Script editor → Deploy → New deployment
+       - Type: Web app
+       - Execute as: Me
+       - Who has access: Anyone
+       - Click Deploy → Copy the Web App URL
+
+    2. Replace PASTE_YOUR_WEB_APP_URL_HERE below with that URL
+
+    That's it. Every form submission will hit your Apps Script,
+    save to your leads sheet, and send the download email.
+  -->
+  <script>
+    const WEB_APP_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+
+    const form     = document.getElementById('lead-form');
+    const formState    = document.getElementById('form-state');
+    const successState = document.getElementById('success-state');
+    const submitBtn    = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const name   = document.getElementById('field-name').value.trim();
+      const email  = document.getElementById('field-email').value.trim();
+      const role   = document.getElementById('field-role').value;
+      const size   = document.getElementById('field-size').value;
+      const source = document.getElementById('field-source').value;
+
+      // Basic validation
+      if (!name || !email || !role || !size) {
+        shake(document.getElementById('download-form'));
+        return;
+      }
+      if (!isValidEmail(email)) {
+        document.getElementById('field-email').style.borderColor = '#ff4444';
+        setTimeout(() => document.getElementById('field-email').style.borderColor = '', 2000);
+        return;
+      }
+
+      // Submit
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        const payload = new FormData();
+        payload.append('full_name',  name);
+        payload.append('email',      email);
+        payload.append('role',       role);
+        payload.append('team_size',  size);
+        payload.append('source',     source || 'Not specified');
+
+        await fetch(WEB_APP_URL, { method: 'POST', body: payload, mode: 'no-cors' });
+
+        // Show success (no-cors means we can't read the response — assume success)
+        formState.style.display    = 'none';
+        successState.style.display = 'block';
+
+      } catch (err) {
+        // Fallback — show success anyway since no-cors fetch always "fails"
+        formState.style.display    = 'none';
+        successState.style.display = 'block';
+      }
+    });
+
+    function isValidEmail(e) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+    }
+
+    function shake(el) {
+      el.style.animation = 'none';
+      el.offsetHeight; // reflow
+      el.style.animation = 'shake 0.4s ease';
+    }
+
+    // Smooth scroll to form on CTA click
+    document.querySelectorAll('a[href="#download-form"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.getElementById('download-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => document.getElementById('field-name').focus(), 600);
+      });
+    });
+  </script>
+
+  <style>
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20%      { transform: translateX(-6px); }
+      40%      { transform: translateX(6px); }
+      60%      { transform: translateX(-4px); }
+      80%      { transform: translateX(4px); }
+    }
+  </style>
+
+</body>
+</html>
